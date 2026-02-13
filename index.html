@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love Sanskriti 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Poppins',sans-serif;
+}
+
+section{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+position:relative;
+overflow:hidden;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:40px;
+margin-bottom:20px;
+}
+
+button{
+padding:14px 28px;
+border:none;
+border-radius:40px;
+font-size:16px;
+cursor:pointer;
+margin-top:25px;
+background:linear-gradient(45deg,#ff4da6,#ff0066);
+color:white;
+transition:0.3s;
+box-shadow:0 0 20px rgba(255,0,102,0.4);
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 35px rgba(255,0,102,0.7);
+}
+
+p{max-width:700px}
+
+ul{
+margin-top:20px;
+line-height:1.8;
+}
+
+.small-note{
+font-size:13px;
+opacity:0.7;
+margin-top:8px;
+}
+
+/* PAGE THEMES */
+
+#page1{
+background:linear-gradient(135deg,#ff9acb,#ffc3e6,#ffd9ec);
+color:white;
+}
+
+#page2{
+background:linear-gradient(135deg,#f5e6cc,#e6ccb2);
+}
+
+#page3{
+background:linear-gradient(135deg,#ffe6f2,#ffd1dc);
+}
+
+#page4{
+background:black;
+color:white;
+}
+
+#page5{
+background:linear-gradient(135deg,#1a001a,#330033);
+color:white;
+}
+
+#page6{
+background:#ffe6f2;
+}
+
+#page7{
+background:radial-gradient(circle,#ff4da6,#ff0066);
+color:white;
+}
+
+/* Floating */
+
+@keyframes floatUp{
+0%{transform:translateY(100vh) scale(0.6);opacity:0}
+100%{transform:translateY(-10vh) scale(1);opacity:1}
+}
+
+.floating{
+position:absolute;
+font-size:24px;
+animation:floatUp linear infinite;
+opacity:0.8;
+}
+
+/* GAME */
+
+#gameArea{
+position:relative;
+width:100%;
+height:60vh;
+border-radius:20px;
+border:3px solid #ff4da6;
+overflow:hidden;
+background:rgba(255,255,255,0.3);
+backdrop-filter:blur(6px);
+}
+
+.heart{
+position:absolute;
+font-size:34px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.heart:hover{
+transform:scale(1.3);
+}
+
+/* KISS ANIMATION */
+
+.kiss{
+position:absolute;
+font-size:18px;
+white-space:nowrap;
+animation:kissFly 4s linear forwards;
+}
+
+@keyframes kissFly{
+0%{transform:translateY(100vh);opacity:0}
+100%{transform:translateY(-20vh);opacity:1}
+}
+
+/* FIREWORK */
+
+.fire{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+background:white;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:translate(0,0);opacity:1}
+100%{transform:translate(var(--x),var(--y));opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<section id="page1">
+<h1>Ohhh myy lovee Sanskriti youu are finallyyyy here 🦋💖</h1>
+<button onclick="startMusic();go('page2')">Turn page my love</button>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+<h1>Note 💌</h1>
+<p>
+Babyy I loveeeeee youuu sooo muchh more than you can imagine.
+You are the one who made me feel loved.
+You are one who shows what is the woman's beauty,
+you are the most beautiful girl I've ever seen in my life babyyy
+your aree sooo adorable loveeeee youuuu soooo muchhhh jaan🫠🎀
+</p>
+<button onclick="go('page3')">You want to play some games darling ?</button>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+<h1>Collect 30 Hearts 💕</h1>
+<p>10 💗 10 💕 10 💖</p>
+<div id="gameArea"></div>
+<p id="score">Score: 0</p>
+<button id="giftBtn" style="display:none;" onclick="go('page4')">Here is your gift sweetheart</button>
+</section>
+
+<!-- PAGE 4 -->
+<section id="page4">
+<h1>💋💋💋</h1>
+<button onclick="go('page5')">Next Page</button>
+</section>
+
+<!-- PAGE 5 -->
+<section id="page5">
+<h1>Whyyy I loveee youuu 💗</h1>
+<p>There are so manyyy reasons why I lovee youu Sanskriti</p>
+<ul>
+<li>Youu areee so adorable and gorgeous 🫠</li>
+<li>Youu aree soo kindd 💖</li>
+<li>You have pure intention of love 💕</li>
+<li>You are very loyal 💗</li>
+<li>You are my everything 🥺</li>
+</ul>
+<button onclick="go('page6')">Next</button>
+</section>
+
+<!-- PAGE 6 -->
+<section id="page6">
+<h1>Will youu be my valentine Sanskriti 🫠</h1>
+<button onclick="go('page7');fireworks()">Yessssss myy kuchupuchu parth</button>
+<p class="small-note">(there is no option to reject haha 😂😋)</p>
+</section>
+
+<!-- PAGE 7 -->
+<section id="page7">
+<h1>Happyyyy valentine's day cutieee loveeeeeeeee youuuuuuuuu soooooooooo muchhhhhhhhhhhhhhhhh 💖</h1>
+</section>
+
+<script>
+
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function startMusic(){
+document.getElementById("bgMusic").play();
+}
+
+/* Floating hearts + butterflies */
+function createFloating(){
+const items=["💖","💕","💗","🦋"];
+for(let i=0;i<30;i++){
+let el=document.createElement("div");
+el.className="floating";
+el.innerHTML=items[Math.floor(Math.random()*items.length)];
+el.style.left=Math.random()*100+"vw";
+el.style.animationDuration=(6+Math.random()*6)+"s";
+document.body.appendChild(el);
+}
+}
+createFloating();
+
+/* GAME */
+
+let score=0;
+let count={"💗":0,"💕":0,"💖":0};
+const area=document.getElementById("gameArea");
+
+function spawn(){
+const types=["💗","💕","💖"];
+let type=types[Math.floor(Math.random()*3)];
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML=type;
+heart.style.left=Math.random()*90+"%";
+heart.style.top="0px";
+
+heart.onclick=function(){
+if(count[type]<10){
+count[type]++;
+score++;
+document.getElementById("score").innerText="Score: "+score;
+heart.remove();
+clickSound();
+}
+if(score===30){
+document.getElementById("giftBtn").style.display="inline-block";
+}
+};
+
+area.appendChild(heart);
+
+let fall=setInterval(()=>{
+let top=parseInt(heart.style.top);
+heart.style.top=(top+4)+"px";
+if(top>area.clientHeight){
+heart.remove();
+clearInterval(fall);
+}
+},30);
+}
+
+setInterval(spawn,700);
+
+function clickSound(){
+let audio=new Audio("https://www.soundjay.com/buttons/sounds/button-09.mp3");
+audio.play();
+}
+
+/* KISS PAGE */
+
+setInterval(()=>{
+let kiss=document.createElement("div");
+kiss.className="kiss";
+kiss.innerHTML="umwahhhhhhhhh🫠💗";
+kiss.style.left=Math.random()*100+"%";
+document.getElementById("page4").appendChild(kiss);
+setTimeout(()=>kiss.remove(),4000);
+},200);
+
+/* FIREWORKS */
+
+function fireworks(){
+for(let i=0;i<120;i++){
+let f=document.createElement("div");
+f.className="fire";
+f.style.left="50%";
+f.style.top="50%";
+f.style.setProperty('--x',(Math.random()*500-250)+'px');
+f.style.setProperty('--y',(Math.random()*500-250)+'px');
+document.getElementById("page7").appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+
+</script>
+
+</body>
+</html>
